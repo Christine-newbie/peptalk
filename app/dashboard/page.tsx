@@ -17,7 +17,7 @@ export default function Dashboard() {
   const [user, setUser] = useState<any>(null)
   const [responses, setResponses] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
-
+const [copied, setCopied] = useState(false)
   useEffect(() => {
     const init = async () => {
       const { data: { user } } = await supabase.auth.getUser()
@@ -81,7 +81,23 @@ export default function Dashboard() {
           <p style={{ fontSize: '13px', color: '#7a9488', marginBottom: '10px' }}>Din unika feedbacklänk</p>
           <div style={{ background: '#f8faf9', border: '0.5px solid #dde8e3', borderRadius: '8px', padding: '10px 14px', fontFamily: 'monospace', fontSize: '13px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span>peptalklyko.netlify.app/f/<strong style={{ color: '#1a7a5e' }}>{uniqueCode}</strong></span>
-            <button onClick={() => navigator.clipboard.writeText(`peptalklyko.netlify.app/f/${uniqueCode}`)} style={{ background: '#e6f4ef', border: 'none', borderRadius: '6px', padding: '4px 10px', fontSize: '11px', color: '#0f6e56', fontWeight: '500', cursor: 'pointer' }}>Kopiera</button>
+  <button onClick={() => {
+  navigator.clipboard.writeText(`peptalklyko.netlify.app/f/${uniqueCode}`)
+  setCopied(true)
+  setTimeout(() => setCopied(false), 2000)
+}} style={{
+  background: copied ? '#1a7a5e' : '#e6f4ef',
+  border: 'none',
+  borderRadius: '6px',
+  padding: '4px 10px',
+  fontSize: '11px',
+  color: copied ? '#fff' : '#0f6e56',
+  fontWeight: '500',
+  cursor: 'pointer',
+  transition: 'all 0.2s'
+}}>
+  {copied ? '✓ Kopierad!' : 'Kopiera'}
+</button>
           </div>
         </div>
 
